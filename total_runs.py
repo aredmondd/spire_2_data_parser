@@ -25,12 +25,14 @@ def drawBarChart(runs):
     regentRuns = np.array(runsWithCharacters["REGENT"])
     necrobinderRuns = np.array(runsWithCharacters["NECROBINDER"])
     defectRuns = np.array(runsWithCharacters["DEFECT"])
+    foolRuns = np.array(runsWithCharacters["FOOL"])
 
     plt.bar(x, ironcladRuns, color=CONSTANTS.COLORS[0], edgecolor = "none")
     plt.bar(x, silentRuns, bottom=ironcladRuns, color=CONSTANTS.COLORS[1], edgecolor = "none")
     plt.bar(x, regentRuns, bottom=ironcladRuns + silentRuns, color=CONSTANTS.COLORS[2], edgecolor = "none")
     plt.bar(x, necrobinderRuns, bottom=ironcladRuns + silentRuns + regentRuns, color=CONSTANTS.COLORS[3], edgecolor = "none")
     plt.bar(x, defectRuns, bottom=ironcladRuns + silentRuns + regentRuns + necrobinderRuns, color=CONSTANTS.COLORS[4], edgecolor = "none")
+    plt.bar(x, foolRuns, bottom=ironcladRuns + silentRuns + regentRuns + necrobinderRuns + defectRuns, color=CONSTANTS.COLORS[5], edgecolor="none")
     plt.show()
 
 # {
@@ -45,7 +47,7 @@ def drawBarChart(runs):
 #   ...
 # }
 def parseData(runs):
-    characters = {"IRONCLAD": [], "SILENT": [], "REGENT": [], "NECROBINDER": [], "DEFECT": []}
+    characters = {"IRONCLAD": [], "SILENT": [], "REGENT": [], "NECROBINDER": [], "DEFECT": [], "FOOL": []}
     for date, plays in runs.items():
         print(date,plays)
         characters["IRONCLAD"].append(plays[0])
@@ -53,6 +55,7 @@ def parseData(runs):
         characters["REGENT"].append(plays[2])
         characters["NECROBINDER"].append(plays[3])
         characters["DEFECT"].append(plays[4])
+        characters["FOOL"].append(plays[5])
     return characters
 
 

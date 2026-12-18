@@ -42,7 +42,7 @@ def getPlaysPerDay(runs):
 
     for day in range(diff + 1):
         loopDate = startDate + dt.timedelta(days=day)
-        days[loopDate] = [0,0,0,0,0]
+        days[loopDate] = [0,0,0,0,0,0]
 
     for r in runs:
         file = open(r.path)
@@ -66,6 +66,8 @@ def getPlaysPerDay(runs):
                     dayArray[3] = dayArray[3] + 1
                 case CONSTANTS.Character.DEFECT.value:
                     dayArray[4] = dayArray[4] + 1
+                case CONSTANTS.Character.FOOL.value:
+                    dayArray[5] = dayArray[5] + 1
                 case _:
                     raise ValueError(runChar, "is not valid")
 
@@ -187,7 +189,7 @@ def getLongestWinStreak(runs):
 # def mapRunLength():
 
 def winLossByCharacter(runs):
-    stats = {'IRONCLAD': [0,0], 'SILENT': [0,0], 'REGENT': [0,0], 'NECROBINDER': [0,0], 'DEFECT': [0,0]}
+    stats = {'IRONCLAD': [0,0], 'SILENT': [0,0], 'REGENT': [0,0], 'NECROBINDER': [0,0], 'DEFECT': [0,0], 'FOOL': [0,0]}
     for r in runs:
         data = getRunJson(r)
 
@@ -220,6 +222,11 @@ def winLossByCharacter(runs):
                         stats['DEFECT'][0] = stats['DEFECT'][0] + 1
                     else:
                         stats['DEFECT'][1] = stats['DEFECT'][1] + 1
+                case CONSTANTS.Character.FOOL.value:
+                    if (isWin(data)):
+                        stats['FOOL'][0] = stats['FOOL'][0] + 1
+                    else:
+                        stats['FOOL'][1] = stats['FOOL'][1] + 1
                 case _:
                     raise ValueError(runChar, "is not valid")
 
@@ -247,8 +254,8 @@ for f in scandir(CONSTANTS.SAVE_PATH):
 
 runs.sort(key=getCreatedDate)
 
-# days = getPlaysPerDay(runs)
-# ratios = getWinLossOverTime(runs)
+days = getPlaysPerDay(runs)
+ratios = getWinLossOverTime(runs)
 
 # getMinMaxDeckSize(runs)
 # getShortestAndLongestRun(runs)
